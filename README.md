@@ -1,40 +1,35 @@
 # SupportPilot – AI-Powered Customer Support Ticket Agent
 
-**SupportPilot** is an AI-powered customer support ticket classification and resolution agent designed to streamline support workflows. Using Natural Language Processing (NLP) and Machine Learning, it analyzes incoming tickets to automatically assign categories, detect priority levels, and recommend resolutions—reducing manual triage and accelerating response times.
+**SupportPilot** is a Flask-based customer support ticket classification, triage, and resolution assistant designed to streamline incoming ticket handling.
+
+The application classifies incoming tickets into categories, predicts issue severity and priority levels, generates RAG-backed resolutions from a knowledge base and training data, and supports CSV import/export alongside ticket lifecycle management.
 
 ---
 
 ## Key Features
 
-* **Automated Ticket Classification:** Categorizes incoming tickets based on issue descriptions using trained NLP models.
-* **Priority Detection:** Assigns urgency levels (`Low`, `Medium`, `High`, `Critical`) to help teams triage effectively.
-* **AI-Powered Resolution Suggestions:** Recommends context-aware solutions to assist support agents.
-* **End-to-End Ticket Management:** Supports creating, viewing, updating, and tracking tickets across lifecycle statuses (`Open`, `In Progress`, `Resolved`, `Closed`).
-* **Model Persistence:** Uses `Joblib` to serialize and load trained models and text vectorizers without retraining on startup.
-* **Interactive Web Interface:** Provides an accessible UI for ticket submission, triage, and status management.
+* **Automated Ticket Classification:** Cleans ticket text (`title: description`) and classifies tickets using a serialized model (`models/ticket_classifier.pkl`), falling back to `Uncategorized` when confidence is below the threshold (`0.2` by default).
+* **Severity & Priority Detection:** Evaluates keyword rules to assign severity (`Critical`, `High`, `Medium`, `Low`) and maps them to ticket priorities (`P1`, `P2`, `P3`, `P4`).
+* **RAG Resolution Pipeline:** Uses `KnowledgeRetriever` and `RAGPipeline` (seeded with `data/knowledge_base.json` and `data/training_data.json`) to analyze tickets, retrieve relevant documents, and generate suggested resolutions.
+* **Ticket & Knowledge Base Management:** Supports creating tickets, updating ticket statuses, deleting tickets, re-running RAG resolution per ticket, and tracking summary metrics and resolution windows (`24h`, `48h`, `7d`).
+* **CSV Import & Export:** Supports bulk ticket creation via CSV upload, importing/exporting knowledge base articles as CSV, and exporting tickets (with optional RAG enrichment).
+* **Interactive Web Interface:** Serves a Flask web UI (`templates/index.html`) backed by JSON and CSV endpoints.
 
 ---
 
 ## Tech Stack
 
 * **Language:** Python
-* **Machine Learning & NLP:** Scikit-learn, Pandas
+* **Web Framework:** Flask
+* **Machine Learning & Data:** Scikit-learn, Pandas
 * **Model Serialization:** Joblib
-* **Web Framework:** Streamlit / Flask *(keep whichever framework you implemented)*
-* **Data Storage:** CSV / Relational Database
+* **Data Storage:** SQLite (`tickets.db`) & JSON (`data/knowledge_base.json`, `data/training_data.json`)
 
 ---
 
-## Project Structure
+## Installation
 
-```text
-SupportPilot/
-├── app.py                        # Main application & UI entry point
-├── model.py                      # ML model training & evaluation script
-├── preprocessing.py              # Text cleaning & NLP preprocessing pipeline
-├── dataset.csv                   # Customer support ticket dataset
-├── requirements.txt              # Project dependencies
-├── README.md                     # Project documentation
-└── models/
-    ├── ticket_classifier.pkl  # Serialized classification model
-    └── data        
+1. Clone the repository and navigate to the project directory:
+   ```bash
+   git clone <repository-url>
+   cd SupportPilot
