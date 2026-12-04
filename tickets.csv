@@ -47,3 +47,55 @@ Ticket,Category
 "System startup is stuck on loading screen", System
 "OS update failed and system froze", System
 "Critical system crash during boot", System
+"No internet access on guest WiFi", Network
+"Ethernet port light not blinking on wall jack", Network
+"High packet loss during video calls", Network
+"DNS resolution failed error in browser", Network
+"Cannot see shared network drive", Network
+"WiFi keeps asking for network password", Network
+"IP address conflict error on workstation", Network
+"Weak WiFi signal on third floor", Network
+"Proxy server connection refused", Network
+"VPN MFA prompt not arriving on phone", VPN
+"VPN shows connected but no internet access", VPN
+"Certificate error when launching VPN", VPN
+"VPN split tunneling not routing local traffic", VPN
+"Remote VPN login times out on home WiFi", VPN
+"VPN gateway unreachable error", VPN
+"Need VPN access granted for new laptop", VPN
+"VPN disconnects when laptop goes to sleep", VPN
+"VPN client fails to update automatically", VPN
+"Unlock my Windows account after lock out", Password
+"Password reset link expired", Password
+"New password rejected by complexity policy", Password
+"Forgot my domain login credentials", Password
+"SSO login fails due to wrong password", Password
+"Need temporary password for onboarding", Password
+"Cannot change password from remote desktop", Password
+"Password sync issue between email and laptop", Password
+"Account suspended due to repeated failed logins", Password
+"Slack app stuck on loading screen", Application
+"Need Zoom installed on new workstation", Application
+"Excel freezes when opening large spreadsheet", Application
+"Permission denied when installing software", Application
+"Teams audio not working in app", Application
+"Need access and setup for Jira desktop tool", Application
+"CRM web app throwing internal server error", Application
+"PDF viewer plugin missing in browser", Application
+"Accounting software fails to launch after patch", Application
+"Docking station not charging laptop", Hardware
+"Webcam not detected during meetings", Hardware
+"Headset microphone not picking up voice", Hardware
+"Laptop trackpad cursor jumping erratically", Hardware
+"Printer toner low or empty warning", Hardware
+"USB ports not recognizing external drive", Hardware
+"Laptop speaker sound is distorted", Hardware
+"Power adapter cable frayed and sparking", Hardware
+"Second monitor not detected via HDMI", Hardware
+"Kernel panic error on workstation boot", System
+"System clock keeps resetting to wrong time", System
+"Windows update stuck at 99 percent", System
+"High CPU and disk usage causing lag", System
+"System enters automatic repair loop", System
+"File system corruption error on startup", System
+"Operating system won't wake from hibernation", System
