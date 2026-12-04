@@ -1,0 +1,402 @@
+[
+  {
+    "id": "TRAIN-001",
+    "title": "VPN connection times out on corporate network",
+    "description": "Unable to establish VPN tunnel when connected to office Wi-Fi; connection hangs at authenticating.",
+    "category": "Network",
+    "priority": "High",
+    "resolution": "1. Verify local internet connectivity and disconnect any split-tunnel proxies. 2. Restart the VPN client service and clear cached session tokens. 3. Test from a mobile hotspot to confirm whether office firewall rules or DHCP lease issues are blocking UDP port 500/4500."
+  },
+  {
+    "id": "TRAIN-002",
+    "title": "SSO login fails with invalid token error",
+    "description": "Employee gets an invalid SAML assertion or token expired error when logging into internal portal.",
+    "category": "Access & Auth",
+    "priority": "High",
+    "resolution": "1. Check system clock synchronization on the user's workstation (time skew breaks SAML tokens). 2. Clear browser cookies and site data for the identity provider domain. 3. Confirm the user's account is active and assigned to the application in the identity directory."
+  },
+  {
+    "id": "TRAIN-003",
+    "title": "Email client not syncing new messages",
+    "description": "Outlook/webmail stops receiving new emails after password change.",
+    "category": "Email",
+    "priority": "Medium",
+    "resolution": "1. Re-authenticate the mail profile using the updated credentials. 2. Check for lingering saved credentials in the OS credential manager. 3. Verify mailbox storage quota has not been exceeded."
+  },
+  {
+    "id": "TRAIN-004",
+    "title": "Shared drive permission denied for project folder",
+    "description": "Team member cannot open or edit files inside a department shared folder.",
+    "category": "Access & Auth",
+    "priority": "Medium",
+    "resolution": "1. Confirm the user belongs to the required security/access group for the folder. 2. Check with the folder owner or department lead to approve read/write access. 3. Have the user sign out and back in so updated group claims take effect."
+  },
+  {
+    "id": "TRAIN-005",
+    "title": "Laptop battery drains rapidly after OS update",
+    "description": "Battery drops from 100% to 15% in under two hours following a system update.",
+    "category": "Hardware",
+    "priority": "Low",
+    "resolution": "1. Check power/battery usage diagnostics to identify runaway background processes or indexing tasks. 2. Ensure power management and display sleep settings were not reset by the update. 3. Run hardware battery health diagnostics and schedule a battery replacement if capacity is degraded."
+  },
+  {
+    "id": "TRAIN-006",
+    "title": "MFA push notification not arriving on mobile device",
+    "description": "User does not receive multi-factor authentication prompt on authenticator app during sign-in.",
+    "category": "Access & Auth",
+    "priority": "High",
+    "resolution": "1. Verify the mobile device has active cellular or Wi-Fi connectivity and notifications are enabled for the authenticator app. 2. Sync time inside the authenticator app settings and use a time-based one-time passcode (TOTP) or backup code to sign in. 3. Re-register or reset MFA enrollment in the identity portal if push tokens remain stuck."
+  },
+  {
+    "id": "TRAIN-007",
+    "title": "Print jobs stuck in queue on floor network printer",
+    "description": "Documents remain in 'Spooling' or 'Error - Sent to Printer' status and never print on shared office printer.",
+    "category": "Hardware",
+    "priority": "Medium",
+    "resolution": "1. Check the printer's physical display for paper jams, low toner/paper warnings, or offline status. 2. Clear stuck jobs from the workstation print queue and restart the print spooler service if needed. 3. Verify the printer's IP address or network connection and re-add the shared printer queue."
+  },
+  {
+    "id": "TRAIN-008",
+    "title": "External monitor not detected over USB-C dock",
+    "description": "Second display stays black when laptop is connected via USB-C/Thunderbolt dock.",
+    "category": "Hardware",
+    "priority": "Medium",
+    "resolution": "1. Reseat the USB-C/Thunderbolt cable and verify the monitor input source matches the connected cable (HDMI/DisplayPort). 2. Power-cycle the dock and check display detection/arrangement settings in the OS. 3. Update dock firmware and graphics/display drivers, or test the monitor directly on the laptop."
+  },
+  {
+    "id": "TRAIN-009",
+    "title": "Calendar invites sent from external domains missing details",
+    "description": "Incoming meeting invitations from external senders show blank body or missing conference links.",
+    "category": "Email",
+    "priority": "Low",
+    "resolution": "1. Inspect the invitation in webmail to rule out local mail client rendering or add-in issues. 2. Check external sender formatting, calendar parsing rules, and safe-sender/spam filtering settings. 3. Ask the external sender to resend the invite or include the meeting link directly in the message body."
+  },
+  {
+    "id": "TRAIN-010",
+    "title": "Internal web app returns 502 Bad Gateway intermittently",
+    "description": "Employees intermittently see a 502 Bad Gateway error when loading an internal business application.",
+    "category": "Network",
+    "priority": "High",
+    "resolution": "1. Confirm whether the issue affects multiple users or a specific subnet/VPN gateway. 2. Check reverse proxy, load balancer, and upstream application service health and error logs. 3. Restart stalled upstream workers or clear stale proxy cache entries, then monitor response codes."
+  },
+  {
+    "id": "TRAIN-011",
+    "title": "Wi-Fi connects with 'No Internet, secured' message",
+    "description": "Laptop associates with corporate SSID but cannot reach external websites or internal DNS.",
+    "category": "Network",
+    "priority": "High",
+    "resolution": "1. Toggle Wi-Fi off and on or renew the DHCP IP lease and flush DNS cache. 2. Verify no static IP or manual proxy server is configured on the wireless adapter. 3. Check if captive portal authentication is required or test another nearby access point."
+  },
+  {
+    "id": "TRAIN-012",
+    "title": "Account locked out after repeated sign-in attempts",
+    "description": "User cannot log in because directory account is temporarily locked due to failed password entries.",
+    "category": "Access & Auth",
+    "priority": "High",
+    "resolution": "1. Check the identity directory lock status and lockout duration policy. 2. Identify active sessions, mobile mail clients, or mapped drives still using an old password. 3. Unlock the account after verifying identity and guide the user to update saved credentials."
+  },
+  {
+    "id": "TRAIN-013",
+    "title": "Sent emails stuck in Outbox for large attachments",
+    "description": "Outbound messages with large files remain in the Outbox and fail to send.",
+    "category": "Email",
+    "priority": "Medium",
+    "resolution": "1. Check network upload stability and confirm the attachment size is below the mail server message limit. 2. Move the file to cloud storage and share a link instead of a direct attachment. 3. Delete or edit the stuck message from the Outbox and verify send/receive sync."
+  },
+  {
+    "id": "TRAIN-014",
+    "title": "Laptop keyboard keys repeat or fail to register",
+    "description": "Certain keys double-type or do not respond during normal typing on built-in keyboard.",
+    "category": "Hardware",
+    "priority": "Medium",
+    "resolution": "1. Check OS accessibility settings for Filter Keys or Sticky Keys and disable if active. 2. Inspect and gently clean debris under the affected keys using compressed air. 3. Test with an external USB keyboard to isolate whether a top-case hardware replacement is needed."
+  },
+  {
+    "id": "TRAIN-015",
+    "title": "DNS resolution fails for internal domain names",
+    "description": "Workstation resolves public sites but cannot find internal hostnames or intranet URLs.",
+    "category": "Network",
+    "priority": "High",
+    "resolution": "1. Verify the workstation is receiving internal DNS server addresses via DHCP or VPN tunnel. 2. Flush the local DNS resolver cache and test name lookup against internal DNS servers. 3. Check VPN split-DNS routing rules if connected remotely."
+  },
+  {
+    "id": "TRAIN-016",
+    "title": "Privileged admin role request pending approval",
+    "description": "Engineer requests temporary elevated access to production tooling and workflow stays pending.",
+    "category": "Access & Auth",
+    "priority": "Medium",
+    "resolution": "1. Review the access request ticket to see which approver or security queue holds it. 2. Verify justification, time-bound duration, and least-privilege compliance. 3. Expedite approval with the designated resource owner or notify the requester of SLA timelines."
+  },
+  {
+    "id": "TRAIN-017",
+    "title": "Shared mailbox not appearing in mail client",
+    "description": "User granted access to a team shared mailbox cannot see its folder tree in Outlook.",
+    "category": "Email",
+    "priority": "Low",
+    "resolution": "1. Confirm full-access or delegate permissions were granted in the exchange/mail admin center. 2. Allow up to 60 minutes for permission propagation or restart the mail client. 3. Manually add the shared mailbox or open it via webmail to verify access."
+  },
+  {
+    "id": "TRAIN-018",
+    "title": "Docking station stops charging connected laptop",
+    "description": "Laptop stays powered on dock but battery percentage no longer increases.",
+    "category": "Hardware",
+    "priority": "Medium",
+    "resolution": "1. Confirm the dock's external AC power adapter is firmly plugged into a live wall outlet. 2. Inspect the USB-C power cable and port for damage or loose connection. 3. Verify the dock wattage meets the laptop's charging requirement and update dock power firmware."
+  },
+  {
+    "id": "TRAIN-019",
+    "title": "High packet loss on conference calls over office Wi-Fi",
+    "description": "Voice and video calls stutter, freeze, or drop packets during meetings.",
+    "category": "Network",
+    "priority": "High",
+    "resolution": "1. Move closer to an active Wi-Fi access point or switch to a wired Ethernet connection if available. 2. Pause large cloud syncs, downloads, or video streams on the device. 3. Check Wi-Fi channel congestion, signal strength (RSSI), and QoS prioritization on the wireless network."
+  },
+  {
+    "id": "TRAIN-020",
+    "title": "Certificate warning shown when accessing internal site",
+    "description": "Browser blocks internal HTTPS site with an untrusted or expired TLS certificate alert.",
+    "category": "Access & Auth",
+    "priority": "High",
+    "resolution": "1. Inspect the certificate details to check expiration date, subject alternative names (SAN), and issuing CA. 2. Ensure the internal root CA certificate is trusted in the OS/browser certificate store. 3. Renew or rebind the valid TLS certificate on the web server or ingress gateway."
+  },
+  {
+    "id": "TRAIN-021",
+    "title": "Auto-complete suggestions missing in email address bar",
+    "description": "Typing colleague names in the 'To' field no longer brings up suggested addresses.",
+    "category": "Email",
+    "priority": "Low",
+    "resolution": "1. Check mail client settings to ensure the auto-complete list feature is enabled. 2. Verify the local nickname/auto-complete cache file is not corrupted or oversized. 3. Select recipients from the global address list or contacts to repopulate suggestions."
+  },
+  {
+    "id": "TRAIN-022",
+    "title": "Laptop overheats and fan runs loud at idle",
+    "description": "Chassis gets hot and cooling fans spin at high RPM even with few apps open.",
+    "category": "Hardware",
+    "priority": "Medium",
+    "resolution": "1. Open task/activity monitor to find high-CPU processes, stuck updaters, or browser tabs. 2. Ensure air vents are unobstructed and use the laptop on a hard, flat surface. 3. Blow dust from cooling vents and run thermal/fan diagnostics if overheating persists."
+  },
+  {
+    "id": "TRAIN-023",
+    "title": "Ethernet port shows link down on workstation",
+    "description": "Wired network cable plugged into laptop or wall jack shows disconnected status.",
+    "category": "Network",
+    "priority": "Medium",
+    "resolution": "1. Reseat the Ethernet cable at both the workstation and wall jack or swap in a known-good cable. 2. Check the network adapter link status and speed/duplex settings in OS device settings. 3. Test another wall port or switch port to rule out port deactivation or cabling faults."
+  },
+  {
+    "id": "TRAIN-024",
+    "title": "Service account password expired causing job failure",
+    "description": "Automated batch job or integration fails authentication due to expired service account password.",
+    "category": "Access & Auth",
+    "priority": "High",
+    "resolution": "1. Confirm the service account expiration status in the directory and review dependency inventory. 2. Rotate the password following security standards and update all connected services/secret stores. 3. Trigger a test run of the dependent job and verify successful authentication."
+  },
+  {
+    "id": "TRAIN-025",
+    "title": "Spam filter flagging legitimate partner emails as junk",
+    "description": "Important messages from a known external vendor land in the Junk/Quarantine folder.",
+    "category": "Email",
+    "priority": "Medium",
+    "resolution": "1. Inspect message headers (SPF, DKIM, DMARC) in quarantine to see why it was flagged. 2. Release the message and add the sender domain or address to allowed/safe sender lists. 3. Adjust anti-spam policy exceptions if partner mail server configurations are valid."
+  },
+  {
+    "id": "TRAIN-026",
+    "title": "Webcam not detected in video conferencing app",
+    "description": "Meeting app shows no camera feed or reports camera in use/unavailable.",
+    "category": "Hardware",
+    "priority": "Medium",
+    "resolution": "1. Check if a physical camera shutter is closed or a hardware camera toggle key is active. 2. Verify OS privacy permissions allow desktop and browser apps to access the camera. 3. Close other apps using the camera and restart the conferencing client or OS camera service."
+  },
+  {
+    "id": "TRAIN-027",
+    "title": "Remote desktop session disconnects repeatedly",
+    "description": "RDP or remote support session drops every few minutes with network error.",
+    "category": "Network",
+    "priority": "Medium",
+    "resolution": "1. Test network latency and packet jitter between client and target host. 2. Disable bandwidth-heavy remote display features like bitmap caching or high frame rates if on a metered/slow link. 3. Check target host event logs and keep-alive timeout settings."
+  },
+  {
+    "id": "TRAIN-028",
+    "title": "Guest user cannot access shared file link",
+    "description": "External collaborator receives 'Access denied' when opening a shared document link.",
+    "category": "Access & Auth",
+    "priority": "Medium",
+    "resolution": "1. Verify external/guest sharing is enabled for the file, folder, and tenant policy. 2. Confirm the link or direct share was sent to the exact email address used for guest sign-in. 3. Have the collaborator open the link in a private/incognito window using their invited account."
+  },
+  {
+    "id": "TRAIN-029",
+    "title": "Email signature reverts to blank or old version",
+    "description": "Custom email signature disappears or resets to an outdated template.",
+    "category": "Email",
+    "priority": "Low",
+    "resolution": "1. Check mail client signature settings and cloud signature sync status. 2. Reapply or recreate the standard corporate signature template for new messages and replies. 3. Ensure roaming/profile sync is not overwriting local signature files on sign-out."
+  },
+  {
+    "id": "TRAIN-030",
+    "title": "Audio output missing from headset or speakers",
+    "description": "No sound plays when headset is plugged in or Bluetooth audio is connected.",
+    "category": "Hardware",
+    "priority": "Low",
+    "resolution": "1. Confirm the correct output device is selected in OS sound settings and volume is not muted. 2. Disconnect and re-pair Bluetooth headphones or reseat the wired/USB audio connector. 3. Restart the OS audio service and test audio playback in another application."
+  },
+  {
+    "id": "TRAIN-031",
+    "title": "Slow file transfer speeds over corporate VPN",
+    "description": "Downloading or uploading large files over VPN is noticeably slower than normal.",
+    "category": "Network",
+    "priority": "Medium",
+    "resolution": "1. Check local broadband speed and connect to a geographically closer VPN gateway if available. 2. Switch VPN protocol (e.g., UDP vs. TCP) if supported by the client and firewall. 3. Pause background cloud backups and transfer large datasets via approved high-speed channels."
+  },
+  {
+    "id": "TRAIN-032",
+    "title": "Hardware security key not recognized during MFA prompt",
+    "description": "FIDO2/U2F security key fails to prompt or register during two-factor sign-in.",
+    "category": "Access & Auth",
+    "priority": "Medium",
+    "resolution": "1. Try a different USB port or NFC tap location and ensure the key LED blinks when touched. 2. Test in a supported browser and confirm WebAuthn/security key prompts are not blocked. 3. Check if the key is registered to the account or enroll a backup MFA method."
+  },
+  {
+    "id": "TRAIN-033",
+    "title": "Search in email client returns incomplete or no results",
+    "description": "Searching for known keywords or senders in Outlook yields outdated or empty results.",
+    "category": "Email",
+    "priority": "Low",
+    "resolution": "1. Verify the search scope is set to 'Current Mailbox' or 'All Mailboxes' rather than 'Current Folder'. 2. Check OS search indexing status and rebuild the mail search index if corrupted. 3. Run the search in webmail to confirm server-side messages are intact."
+  },
+  {
+    "id": "TRAIN-034",
+    "title": "Trackpad cursor jumps or freezes intermittently",
+    "description": "Mouse pointer skips across screen or stops moving while using laptop trackpad.",
+    "category": "Hardware",
+    "priority": "Low",
+    "resolution": "1. Clean the trackpad surface and ensure palm rejection is active while typing. 2. Check trackpad sensitivity and driver status in OS device settings. 3. Test with an external mouse to confirm whether the issue is isolated to the trackpad module."
+  },
+  {
+    "id": "TRAIN-035",
+    "title": "Captive portal page fails to load on guest Wi-Fi",
+    "description": "Visitor device connects to guest SSID but login/terms page never appears.",
+    "category": "Network",
+    "priority": "Low",
+    "resolution": "1. Open an unencrypted HTTP test address in a browser to trigger captive portal redirection. 2. Disable custom DNS, VPN, or private relay features temporarily while joining the network. 3. Forget the Wi-Fi network and reconnect to obtain a fresh DHCP lease."
+  },
+  {
+    "id": "TRAIN-036",
+    "title": "User still sees deprovisioned app tile after offboarding",
+    "description": "Former team member or role-changed user still displays an access tile in SSO portal.",
+    "category": "Access & Auth",
+    "priority": "Low",
+    "resolution": "1. Verify group and application assignments were removed in the identity provider. 2. Force a directory sync or refresh user claims in the SSO portal. 3. Confirm direct access was also revoked inside the downstream application itself."
+  },
+  {
+    "id": "TRAIN-037",
+    "title": "Out-of-office automatic replies not sending externally",
+    "description": "Automatic reply works for internal coworkers but external senders receive no auto-reply.",
+    "category": "Email",
+    "priority": "Low",
+    "resolution": "1. Check automatic reply settings to verify external replies are enabled ('Outside My Organization'). 2. Confirm active start/end dates and ensure the rule is turned on. 3. Check mail flow rules or external auto-reply limits if messages still do not send."
+  },
+  {
+    "id": "TRAIN-038",
+    "title": "Laptop fails to wake from sleep mode",
+    "description": "Screen remains black and power LED pulses or stays off when opening lid or pressing keys.",
+    "category": "Hardware",
+    "priority": "Medium",
+    "resolution": "1. Press and hold the power button for 10–15 seconds to perform a hard power reset. 2. Disconnect external peripherals and docks, then power on with the charger attached. 3. Update chipset/power firmware and adjust sleep/hibernate power states in OS settings."
+  },
+  {
+    "id": "TRAIN-039",
+    "title": "Outbound SSH or Git push times out over network",
+    "description": "Developer cannot push code or SSH to remote repository from office or VPN.",
+    "category": "Network",
+    "priority": "Medium",
+    "resolution": "1. Test connectivity to the target host and port (e.g., port 22 or 443) and verify SSH agent keys. 2. Check if outbound port 22 is blocked by firewall or proxy and test HTTPS/port 443 fallback. 3. Confirm local Git remote URL and repository permissions."
+  },
+  {
+    "id": "TRAIN-040",
+    "title": "Session times out too quickly in internal web portal",
+    "description": "User is logged out every few minutes while actively working in an internal application.",
+    "category": "Access & Auth",
+    "priority": "Low",
+    "resolution": "1. Check if browser extensions or privacy shields are clearing session storage or cookies. 2. Verify system clock accuracy and avoid opening conflicting sessions across multiple tabs/profiles. 3. Review application and SSO session idle timeout configuration if widespread."
+  },
+  {
+    "id": "TRAIN-041",
+    "title": "Calendar meeting room double-booked or unavailable",
+    "description": "Room resource shows available during booking but conflicts occur or room declines valid invites.",
+    "category": "Email",
+    "priority": "Medium",
+    "resolution": "1. Inspect the room resource calendar and booking policy (conflict handling, lead time, max duration). 2. Check for recurring series conflicts or orphan calendar events on the room mailbox. 3. Cancel duplicate bookings and update room resource settings if misconfigured."
+  },
+  {
+    "id": "TRAIN-042",
+    "title": "Printer prints faint, streaked, or blank pages",
+    "description": "Output pages have light text, vertical lines, or blank sheets despite active print confirmation.",
+    "category": "Hardware",
+    "priority": "Medium",
+    "resolution": "1. Check toner/ink levels and inspect the cartridge or drum unit for protective tape or wear. 2. Run a printhead clean or drum calibration cycle from the printer control panel. 3. Replace the depleted toner/ink cartridge or imaging unit and print a test page."
+  },
+  {
+    "id": "TRAIN-043",
+    "title": "Static IP conflict alert on office workstation",
+    "description": "OS displays IP address conflict notification and network connection drops intermittently.",
+    "category": "Network",
+    "priority": "Medium",
+    "resolution": "1. Switch the workstation network adapter to automatic DHCP assignment. 2. Renew the IP lease and confirm no duplicate static IP is hardcoded on the machine. 3. Check DHCP scope reservations on the network if static assignment is required."
+  },
+  {
+    "id": "TRAIN-044",
+    "title": "Password reset link expired or not received",
+    "description": "User requests password reset email but message never arrives or link reports expired.",
+    "category": "Access & Auth",
+    "priority": "Medium",
+    "resolution": "1. Check spam/junk folders and verify the registered recovery email or phone number on file. 2. Request a fresh reset link and open it immediately in a standard browser window. 3. Confirm account status is active and not blocked from self-service password reset."
+  },
+  {
+    "id": "TRAIN-045",
+    "title": "Encrypted or signed email fails to decrypt for recipient",
+    "description": "Recipient sees an error when opening an encrypted or S/MIME-signed message.",
+    "category": "Email",
+    "priority": "Medium",
+    "resolution": "1. Ensure the recipient signs in with the exact email address the message was encrypted to. 2. Verify S/MIME certificates are valid, non-expired, and trusted on the recipient client. 3. Resend using an supported encryption method or secure portal link if certificate mismatch persists."
+  },
+  {
+    "id": "TRAIN-046",
+    "title": "USB flash drive or external SSD not mounting",
+    "description": "External storage device plugged into laptop does not appear in file manager.",
+    "category": "Hardware",
+    "priority": "Low",
+    "resolution": "1. Try a different USB port or cable and check if the drive LED lights or spins up. 2. Open OS disk management/utility to see if the drive appears unmounted or unassigned. 3. Check endpoint removable-storage security policy or test the drive on another workstation."
+  },
+  {
+    "id": "TRAIN-047",
+    "title": "Proxy authentication prompt loops continuously",
+    "description": "Browser or CLI repeatedly asks for corporate proxy username and password.",
+    "category": "Network",
+    "priority": "Medium",
+    "resolution": "1. Verify credentials and ensure password changes were updated in proxy/credential settings. 2. Check PAC script or proxy environment variables (`HTTP_PROXY`/`HTTPS_PROXY`) for typos. 3. Clear cached proxy credentials and test bypass rules for local/internal addresses."
+  },
+  {
+    "id": "TRAIN-048",
+    "title": "Conditional access blocks login from travel location",
+    "description": "Employee traveling for work is blocked from signing in due to location/risk policy.",
+    "category": "Access & Auth",
+    "priority": "High",
+    "resolution": "1. Verify the sign-in sign-in attempt logs to confirm whether location, IP, or device compliance triggered the block. 2. Confirm the user has valid MFA enrolled and matches approved travel/exception policy. 3. Apply a time-bound exception or guide the user through compliant sign-in steps."
+  },
+  {
+    "id": "TRAIN-049",
+    "title": "Deleted email missing from Deleted Items before retention window",
+    "description": "User accidentally deleted an important message and cannot find it in the trash folder.",
+    "category": "Email",
+    "priority": "Medium",
+    "resolution": "1. Check the 'Recoverable Items' / 'Deleted Items Recovery' folder in webmail. 2. Search across All Mail and Archive folders in case the message was moved rather than deleted. 3. Escalate to mail administration for eDiscovery/litigation or backup recovery if within retention."
+  },
+  {
+    "id": "TRAIN-050",
+    "title": "Second monitor flickers or has wrong resolution",
+    "description": "External display image flickers, scales poorly, or defaults to low resolution.",
+    "category": "Hardware",
+    "priority": "Low",
+    "resolution": "1. Set the recommended native resolution and refresh rate in OS display settings. 2. Check display scaling and swap the video cable or adapter for a certified higher-bandwidth cable. 3. Update GPU drivers and verify monitor firmware or DDC/CI settings."
+  }
+]
